@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Level 19</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+body{
+    margin:0;
+    background:black;
+    font-family:'Cinzel', serif;
+    color:gold;
+    text-align:center;
+    overflow-x:hidden;
+}
+
+/* Floating particles */
+body::before{
+    content:"";
+    position:fixed;
+    width:100%;
+    height:100%;
+    background:radial-gradient(circle, rgba(255,215,0,0.08) 1px, transparent 1px);
+    background-size:40px 40px;
+    animation: moveBg 20s linear infinite;
+    z-index:-1;
+}
+
+@keyframes moveBg{
+    from{ background-position:0 0; }
+    to{ background-position:0 1000px; }
+}
+
+/* Landing */
+#home{
+    height:100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+}
+
+h1{
+    font-size:70px;
+    animation: glow 2s infinite alternate;
+}
+
+@keyframes glow{
+    from{ text-shadow:0 0 10px gold; }
+    to{ text-shadow:0 0 35px goldenrod; }
+}
+
+button{
+    padding:15px 40px;
+    margin-top:30px;
+    background:gold;
+    border:none;
+    font-size:18px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover{
+    background:darkgoldenrod;
+}
+
+/* Unlock */
+#unlockSection{
+    display:none;
+    margin-top:100px;
+}
+
+input{
+    padding:12px;
+    width:260px;
+    font-size:16px;
+    background:black;
+    color:gold;
+    border:1px solid gold;
+}
+
+#counter{
+    margin-top:20px;
+}
+
+/* Letter */
+#letterSection{
+    display:none;
+}
+
+.letter{
+    display:none;
+    max-width:850px;
+    margin:50px auto;
+    padding:40px;
+    background:rgba(20,20,20,0.95);
+    border:2px solid gold;
+    box-shadow:0 0 25px goldenrod;
+    font-size:20px;
+    line-height:1.9;
+    animation: fadeIn 1.5s ease;
+}
+
+@keyframes fadeIn{
+    from{ opacity:0; transform:scale(0.95); }
+    to{ opacity:1; transform:scale(1); }
+}
+
+/* Lock animation */
+.lock{
+    font-size:40px;
+    animation: shake 0.5s;
+}
+
+@keyframes shake{
+    0%{transform:translateX(0);}
+    25%{transform:translateX(-5px);}
+    50%{transform:translateX(5px);}
+    75%{transform:translateX(-5px);}
+    100%{transform:translateX(0);}
+}
+
+/* Final effect */
+#finalEffect{
+    display:none;
+    margin-top:50px;
+    font-size:26px;
+    animation: glow 1s infinite alternate;
+}
+</style>
+</head>
+
+<body>
+
+<!-- Dark Ambient Music -->
+<audio autoplay loop>
+<source src="https://cdn.pixabay.com/download/audio/2023/03/07/audio_7f9a9db3a5.mp3" type="audio/mpeg">
+</audio>
+
+<!-- Typing Sound -->
+<audio id="typingSound">
+<source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_ef4bb9f43e.mp3" type="audio/mpeg">
+</audio>
+
+<div id="home">
+<h1>HAPPY BIRTHDAY</h1>
+<h2>LEVEL 19</h2>
+<button onclick="enterLevel()">Enter Your Level</button>
+</div>
+
+<div id="unlockSection">
+<h2>Enter Your Secret Code</h2>
+<input type="text" id="codeInput" onkeydown="playTyping()">
+<button onclick="unlockLetter()">Unlock</button>
+<div id="counter">Unlocked: 0 / 19</div>
+<div id="lockMessage"></div>
+</div>
+
+<div id="letterSection">
+
+<!-- PASTE YOUR LETTERS BELOW -->
+<div class="letter" id="l1">The Day You Were Born
+
+The day you were born, the world became softer without knowing it.
+It created a boy who would one day become my peace.
+Your existence alone is a blessing in my life.
+I thank Allah for the moment you entered this world.
+Happy Birthday to the reason my heart feels full.</div>
+<div class="letter" id="l2">How You Changed My Life
+
+Before you, love felt confusing.
+After you, it felt safe.
+You taught me patience, understanding, and calm.
+You changed my chaos into comfort.
+My life is better because you’re in it.</div>
+<div class="letter" id="l3">Our First Memory
+
+I still remember the first time we really talked.
+The way you smiled, the way you listened.
+I didn’t know then you would become this important to me.
+That moment turned into something so beautiful.
+It was the beginning of us.</div>
+<div class="letter" id="l4">19 Things I Love About You
+
+Your smile
+
+Your voice
+
+Your protective nature
+
+Your honesty
+
+Your loyalty
+
+The way you calm me
+
+Your laugh
+
+Your late-night talks
+
+Your ambition
+
+Your patience
+
+Your soft side
+
+Your strength
+
+Your eyes
+
+Your confidence
+
+Your stubbornness
+
+The way you say my name
+
+Your kindness
+
+The way you love me
+
+Simply you</div>
+<div class="letter" id="l5">If I Was There Right Now
+
+If I was there at 12 AM, I’d hold your face first.
+I’d whisper “Happy Birthday” before anyone else.
+I’d hug you tighter than ever.
+I’d probably cry a little from happiness.
+And I wouldn’t let you go all night.</div>
+<div class="letter" id="l6">Your Smile
+
+Your smile is my favorite sight.
+It fixes my mood instantly.
+It makes my heart feel warm and safe.
+When you smile, the world feels okay.
+Please never stop smiling like that.</div>
+<div class="letter" id="l7">Jealous & Possessive One
+
+Okay listen…
+Yes, I get jealous.
+Yes, I get possessive.
+Because you are mine and I’m obsessed with you.
+And on your birthday, you belong to me even more.</div>
+<div class="letter" id="l8">Why I’m Proud of You
+
+I’m proud of your hardwork and struggle.
+I’m proud of your dreams.
+I’m proud of how you handle responsibilities.
+You’re stronger than you realize.
+And I’ll always believe in you.</div>
+<div class="letter" id="l9">The Hard Times We Survived
+
+We’ve had misunderstandings.
+We’ve had distance and silence.
+But we never gave up.
+We chose each other every time.
+And that’s what makes us real.</div>
+<div class="letter" id="l10">If Distance Didn’t Exist
+
+If distance didn’t exist,
+I’d see you every single day.
+I’d steal random hugs.
+I’d annoy you just to hear you laugh.
+And I’d never sleep without you beside me.</div>
+<div class="letter" id="l11">19 Reasons I’m Not Letting You Go
+
+Because you’re my comfort.
+Because you’re my best friend.
+Because you understand me.
+Because you respect me.
+Because you protect me.
+Because you support me.
+Because you calm me.
+Because you motivate me.
+Because you choose me.
+Because you’re loyal.
+Because you’re honest.
+Because you’re strong.
+Because you’re soft with me.
+Because you’re patient.
+Because you’re growing.
+Because you’re mine.
+Because I love you.
+Because I see my future with you.
+Because I don’t want anyone else.</div>
+<div class="letter" id="l12">Your Hug I Miss
+
+I miss your hugs the most.
+The way you wrap your arms around me.
+The way everything feels quiet inside them.
+I feel safest there.
+I can’t wait to feel that again.</div>
+<div class="letter" id="l13">Hard things to love about you
+
+You’re stubborn.
+Sometimes moody.
+Sometimes overthinking.
+But even your hard things feel lovable to me.
+Because they’re part of you.</div>
+<div class="letter" id="l14">The Man You’re Becoming
+
+You’re not just growing older.
+You’re becoming wiser.
+Stronger.
+More responsible.
+And I’m so proud to watch you evolve.</div>
+<div class="letter" id="l15">Next Birthday Together
+
+I wish Next year, no distance.
+No screens.
+Just me beside you.
+Cake on your face.
+And my hug as your first gift.</div>
+<div class="letter" id="l16">“When I Pray for You”
+
+Every time I raise my hands in prayer, your name is there.
+I ask for your success before my own.
+I ask for your peace before mine.
+I ask that Allah protects you from everything heavy.
+On your birthday, my biggest wish is that your life stays blessed and guided.</div>
+<div class="letter" id="l17">“The Version of Me You Created”
+
+You don’t even realize it,
+But loving you made me softer.
+More patient.
+More mature.
+You helped me grow into a better version of myself just by being in my life.</div>
+<div class="letter" id="l18">“No Matter What”
+
+No matter how far you are.
+No matter how busy life gets.
+No matter how hard some days feel.
+I choose you — again and again.
+Happy Birthday, my always and forever.</div>
+<div class="letter" id="l19">Long Distance 
+
+Distance tests love.
+But it also proves it.
+Even miles away, my heart chooses you every day.
+I miss you, I crave you, I pray for you.
+Happy Birthday, my love. No matter where we are, I’m yours</div>
+
+<div id="finalEffect">
+✨ All 19 Letters Unlocked ✨ <br><br>
+I wish Next year there is no distance. Only us.
+</div>
+
+</div>
+
+<script>
+
+function enterLevel(){
+    document.getElementById("home").style.display="none";
+    document.getElementById("unlockSection").style.display="block";
+}
+
+/* 🔐 CUSTOMIZE YOUR SECRET CODES */
+const codeMap = {
+    "Birthday":"l1",
+    "February":"l2",
+    "College":"l3",
+    "Level19":"l4",
+    "Hug":"l5",
+    "Maryam":"l6",
+    "Ryalf":"l7",
+    "Avengers":"l8",
+    "Panther":"l9",
+    "August":"l10",
+    "Vizag":"l11",
+    "Specialday":"l12",
+    "Love":"l13",
+    "Us":"l14",
+    "Forever":"l15",
+    "Dreams":"l16",
+    "Future":"l17",
+    "Yoursforver":"l18",
+    "Birthdayspecial":"l19"
+};
+
+let unlocked = new Set();
+
+function unlockLetter(){
+    let input = document.getElementById("codeInput").value.toLowerCase().trim();
+
+    if(codeMap[input]){
+        document.getElementById("letterSection").style.display="block";
+
+        let letters = document.getElementsByClassName("letter");
+        for(let i=0;i<letters.length;i++){
+            letters[i].style.display="none";
+        }
+
+        let letterId = codeMap[input];
+        document.getElementById(letterId).style.display="block";
+
+        unlocked.add(letterId);
+        document.getElementById("counter").innerText =
+            "Unlocked: " + unlocked.size + " / 19";
+
+        if(unlocked.size === 19){
+            document.getElementById("finalEffect").style.display="block";
+        }
+
+        document.getElementById("codeInput").value="";
+        document.getElementById("lockMessage").innerHTML="";
+    }
+    else{
+        document.getElementById("lockMessage").innerHTML =
+            "<div class='lock'>🔒 Wrong Code</div>";
+    }
+}
+
+function playTyping(){
+    let sound = document.getElementById("typingSound");
+    sound.currentTime=0;
+    sound.play();
+}
+
+</script>
+
+</body>
+</html>
